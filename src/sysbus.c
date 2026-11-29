@@ -206,9 +206,7 @@ int dpi_bank_write32_legacy(long long offset, int value) {
  * This is the interrupt line of the device. The interrupt is handled
  * once, in the notifier thread, by dma_irq_handler().
  */
-void dma_done_callback(void)
-{
-}
+
 /**
  * dma_irq_handler - interrupt handler for one finished DMA job
  * Runs in the notifier thread. The job information is passed in, so the
@@ -267,13 +265,13 @@ void dma_irq_handler(uint32_t pid, uint64_t dst_off, uint64_t len,
 /**
  * DPI Callback: Called from RTL when DMA transfer completes
  */
-/*
+
 void dma_done_callback(void)
 {
     printf("DMA completed\n");
     fflush(stdout);   // keep ordering vs. printf_IMPORTANT output
 }
-*/
+
 #ifdef __cplusplus
 }
 #endif
